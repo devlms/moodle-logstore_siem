@@ -79,7 +79,7 @@ Rotate the file with logrotate's `copytruncate`, since PHP opens it for each req
 
 ### System log
 
-Lines are sent with the ident `moodle` to the facility you choose (local0 by default). Failures are sent at warning level, everything else at info. Some syslog daemons cut messages over 1 KB or 8 KB; check yours (rsyslog: `$MaxMessageSize`). The syslog path was tested by hand, not in CI.
+Lines are sent with the ident `moodle` to the facility you choose (local0 by default). Failures are sent at warning level, everything else at info. Some syslog daemons cut messages over 1 KB or 8 KB; check yours (rsyslog: `$MaxMessageSize`). The syslog path has no automated test (CI has no syslog daemon to read back from): after setting it up, send a test line from the settings page and check that it arrives.
 
 ## When writing fails
 
