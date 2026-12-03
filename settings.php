@@ -25,6 +25,15 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
+    // The test page, hidden from the menu: it is reached from the link in the introduction below.
+    $ADMIN->add('logging', new admin_externalpage(
+        'logstoresiemtest',
+        new lang_string('testpage', 'logstore_siem'),
+        new moodle_url('/admin/tool/log/store/siem/test.php'),
+        'moodle/site:config',
+        true
+    ));
+
     $settings->add(new admin_setting_heading(
         'logstore_siem/intro',
         '',

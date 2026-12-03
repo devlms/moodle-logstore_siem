@@ -276,4 +276,49 @@ final class store_test extends \advanced_testcase {
         $this->assertSame('logstore_siem_test', $line['event']['name']);
         $this->assertSame('admin', $line['user']['name']);
     }
+
+    /**
+     * Every listed event is a real event class: a misspelt name would drop that event without a sound.
+     */
+    public function test_listed_events_exist(): void {
+        $names = array_unique(array_merge(
+            \logstore_siem\local\record::SECURITY_EVENTS,
+            \logstore_siem\local\record::FAILURE_EVENTS
+        ));
+        foreach ($names as $name) {
+            $this->assertTrue(class_exists($name), "$name does not exist");
+            $this->assertTrue(is_subclass_of($name, \core\event\base::class), "$name is not an event");
+        }
+        foreach (\logstore_siem\local\record::FAILURE_EVENTS as $name) {
+            $this->assertTrue(\logstore_siem\local\record::is_security_event($name), "$name is a failure but not listed");
+        }
+    }
+
+    /**
+     * Names that hold secrets are caught, names that only contain the letters are not.
+     */
+    public function test_secret_setting_names(): void {
+        foreach (
+            ['password', 'smtppass', 'clientsecret', 'apikey', 'api_key', 'licensekey', 'accesskey', 'sharedkey',
+                'privatekey', 'webhook_token', 'key', 'secretphrase'] as $name
+        ) {
+            $this->assertTrue(\logstore_siem\local\record::is_secret_setting($name), $name);
+        }
+        foreach (['maxbytes', 'keepalive', 'theme', 'keywords', 'monkeysupport', 'siteadmins'] as $name) {
+            $this->assertFalse(\logstore_siem\local\record::is_secret_setting($name), $name);
+        }
+    }
+
+    /**
+     * Writing to both: the file still gets the line, and sending to syslog raises nothing even with no syslog daemon.
+     */
+    public function test_file_and_syslog(): void {
+        set_config('destination', 'both', 'logstore_siem');
+        get_log_manager(true);
+
+        \core\event\user_login_failed::create(['userid' => 0, 'other' => ['username' => 'x', 'reason' => 1]])->trigger();
+
+        $this->assertCount(1, $this->lines());
+        $this->assertSame(['file', 'syslog'], \logstore_siem\local\destination::chosen());
+    }
 }

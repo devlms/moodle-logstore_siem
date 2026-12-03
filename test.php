@@ -26,22 +26,11 @@ require(__DIR__ . '/../../../../../config.php');
 
 use logstore_siem\local\destination;
 
-require_login();
-$context = context_system::instance();
-require_capability('moodle/site:config', $context);
+require_once($CFG->libdir . '/adminlib.php');
 
+admin_externalpage_setup('logstoresiemtest');
 $url = new moodle_url('/admin/tool/log/store/siem/test.php');
-$PAGE->set_url($url);
-$PAGE->set_context($context);
-$PAGE->set_pagelayout('admin');
 $title = get_string('testpage', 'logstore_siem');
-$PAGE->set_title($title);
-$PAGE->set_heading($SITE->fullname);
-$PAGE->navbar->add(
-    get_string('pluginname', 'logstore_siem'),
-    new moodle_url('/admin/settings.php', ['section' => 'logsettingsiem'])
-);
-$PAGE->navbar->add($title);
 
 $results = null;
 if (optional_param('send', false, PARAM_BOOL) && confirm_sesskey()) {
@@ -61,9 +50,13 @@ if (!in_array('logstore_siem', explode(',', (string) get_config('tool_log', 'ena
 
 if ($results !== null) {
     foreach ($results as $name => $result) {
-        $a = (object) ['where' => s($result['where']), 'error' => s((string) $result['error'])];
+        $a = (object) [
+            'where' => html_writer::tag('code', s($result['where'])),
+            'error' => s((string) $result['error']),
+        ];
+        $sent = $name === 'syslog' ? 'testsentsyslog' : 'testsent';
         echo $result['ok']
-            ? $OUTPUT->notification(get_string('testsent', 'logstore_siem', $a), 'success', false)
+            ? $OUTPUT->notification(get_string($sent, 'logstore_siem', $a), $name === 'syslog' ? 'info' : 'success', false)
             : $OUTPUT->notification(get_string('testfailed', 'logstore_siem', $a), 'error', false);
     }
 }

@@ -8,7 +8,7 @@ Supports Moodle 4.5 LTS to 5.3.
 
 ## What is written
 
-Always: sign-ins, sign-outs, failed sign-ins, "log in as", accounts created, updated and deleted, password changes and password policy failures, roles given, taken away, created, changed and deleted, permission changes, every setting change, new web service tokens and web service sign-in failures, course deletions, and the multi-factor authentication events from tool_mfa.
+Always: sign-ins, sign-outs, failed sign-ins, "log in as", accounts created, updated and deleted, password changes and password policy failures, roles given, taken away, created, changed and deleted, permission changes, every setting change Moodle logs, new web service tokens and web service sign-in failures, course deletions, and the multi-factor authentication events from tool_mfa.
 
 Optionally, every change (anything created, updated or deleted), or every event including page views.
 
@@ -45,7 +45,7 @@ These are plain JSON lines with their own field names. They are not in Elastic C
 
 ## Secrets
 
-- Password settings are already logged by Moodle as `********`. Settings whose names look like secrets (containing password, secret, token, apikey or privatekey, or ending in `_key`) are written as `[redacted]` as well.
+- Password settings are already logged by Moodle as `********`. Settings whose names look like secrets (containing pass, secret or token, or ending in key, such as `smtppass`, `clientsecret` or `licensekey`) are written as `[redacted]` as well.
 - `password`, `token` and `sesskey` are removed from any event's extra data.
 - Failed sign-ins write the username as typed, which can be anything. Lines are JSON with `<`, `>` and `&` escaped, so typed text cannot start a new line or become markup or code.
 

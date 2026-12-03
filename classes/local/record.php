@@ -40,7 +40,6 @@ class record {
         '\core\event\role_created',
         '\core\event\role_updated',
         '\core\event\role_deleted',
-        '\core\event\role_capabilities_updated',
         '\core\event\role_allow_assign_updated',
         '\core\event\role_allow_override_updated',
         '\core\event\role_allow_switch_updated',
@@ -68,7 +67,7 @@ class record {
     ];
 
     /** @var string Setting names that hold secrets. */
-    public const SECRET_SETTING = '/pass(word)?|secret|token|api_?key|private_?key|_key$|^key$/i';
+    public const SECRET_SETTING = '/pass(word)?|secret|token|key$/i';
 
     /** @var string[] Keys never written from an event's extra data. */
     public const DROPPED_OTHER = ['password', 'token', 'sesskey'];
