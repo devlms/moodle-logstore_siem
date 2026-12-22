@@ -16,6 +16,7 @@
 
 namespace logstore_siem;
 
+#[\PHPUnit\Framework\Attributes\CoversNothing]
 /**
  * Installing the store must not turn it on: an admin decides where security logs go.
  *

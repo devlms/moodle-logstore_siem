@@ -16,6 +16,9 @@
 
 namespace logstore_siem;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\logstore_siem\log\store::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\logstore_siem\local\record::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\logstore_siem\local\destination::class)]
 /**
  * Tests for the SIEM log store: what is written, and how.
  *
